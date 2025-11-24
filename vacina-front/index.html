@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Pontos de Vacinação - Alagoas</title>
+
+    <!-- Fonte moderna, estilo app -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- FAIXA SUPERIOR INSTITUCIONAL -->
+    <header class="gov-header">
+      <div class="gov-header-left">
+        <!-- Você pode trocar logo-sus.png por um brasão/imagem sua -->
+        <img
+          src="Brasão_de_armas_do_Estado_de_Alagoas.png"
+          alt="Logo Estado"
+          class="gov-logo-image"
+        />
+        <div class="gov-header-text">
+          <span class="gov-header-subtitle">Governo do Estado de Alagoas</span>
+          <span class="gov-header-title">Painel de Pontos de Vacinação</span>
+        </div>
+      </div>
+      <div class="gov-header-right">
+        <span class="gov-badge gov-badge-outline">Uso acadêmico</span>
+        <span class="gov-badge">Versão 1.0</span>
+      </div>
+    </header>
+
+    <!-- BARRA DE INFORMAÇÃO RÁPIDA -->
+    <section class="gov-info-bar">
+      <p>
+        💉 Este painel exibe os pontos de vacinação cadastrados para as cidades
+        de Alagoas. Horários e telefones podem variar conforme a unidade de
+        saúde.
+      </p>
+    </section>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="layout">
+      <!-- COLUNA ESQUERDA (SELEÇÃO DE CIDADE) -->
+      <aside class="panel panel-left">
+        <h2 class="panel-title">Cidades</h2>
+        <p class="panel-description">
+          Selecione uma cidade para visualizar os pontos de vacinação
+          disponíveis.
+        </p>
+
+        <div class="field">
+          <label for="citySelect">Cidade</label>
+          <select id="citySelect">
+            <option value="">Carregando cidades...</option>
+          </select>
+        </div>
+
+        <section class="panel-note">
+          <h3>Orientações ao cidadão</h3>
+          <ul>
+            <li>Leve documento com foto e CPF.</li>
+            <li>Leve cartão do SUS e cartão de vacinação, se tiver.</li>
+            <li>Chegue com antecedência para evitar filas.</li>
+          </ul>
+        </section>
+      </aside>
+
+      <!-- COLUNA DIREITA (PONTOS DE VACINAÇÃO) -->
+      <section class="panel panel-right">
+        <header class="panel-header">
+          <h2 class="panel-title">Pontos de Vacinação</h2>
+          <p id="citySummary" class="panel-description">
+            Selecione uma cidade para ver os postos de vacinação.
+          </p>
+        </header>
+
+        <div id="pointsContainer" class="points-list">
+          <!-- Os cards de pontos serão inseridos via JavaScript -->
+          <p>Escolha uma cidade para ver os pontos de vacinação.</p>
+        </div>
+
+        <!-- BLOCO DE ALERTAS/OBSERVAÇÕES -->
+        <section class="info-box">
+          <h3>Informações importantes</h3>
+          <ul>
+            <li>Os dados exibidos são demonstrativos para fins acadêmicos.</li>
+            <li>
+              Para informações oficiais, consulte os canais da Secretaria de
+              Saúde.
+            </li>
+            <li>
+              Em caso de dúvidas sobre vacinação, ligue para o Disque Saúde 136.
+            </li>
+          </ul>
+        </section>
+
+        <!-- CONTATOS -->
+        <section class="info-box info-box-secondary">
+          <h3>Canais de atendimento</h3>
+          <div class="contacts-grid">
+            <div class="contact-item">
+              <span class="contact-label">Disque Saúde</span>
+              <span class="contact-value">136</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Ouvidoria SUS</span>
+              <span class="contact-value">(xx) xxxx-xxxx</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Vigilância Sanitária</span>
+              <span class="contact-value">(xx) xxxx-xxxx</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Portal da Saúde</span>
+              <span class="contact-value">saude.al.gov.br</span>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <!-- RODAPÉ OFICIAL -->
+    <footer class="gov-footer">
+      <div class="gov-footer-main">
+        <p>
+          Secretaria de Estado da Saúde de Alagoas · Sistema demonstrativo
+          desenvolvido para fins acadêmicos.
+        </p>
+        <p>
+          Todos os dados de unidades, horários e telefones são fictícios e não
+          substituem informações oficiais.
+        </p>
+      </div>
+      <div class="gov-footer-bottom">
+        <span
+          >Projeto Integrador · Curso de Análise e Desenvolvimento de
+          Sistemas</span
+        >
+        <span>Aluno(a): ________________________</span>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

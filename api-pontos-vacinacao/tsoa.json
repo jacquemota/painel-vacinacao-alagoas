@@ -1,0 +1,22 @@
+{
+  "entryFile": "src/server.ts",
+  "spec": {
+    "outputDirectory": ".",
+    "specVersion": 3,
+    "securityDefinitions": {
+      "api_key": {
+        "type": "apiKey",
+        "name": "Authorization",
+        "in": "header"
+      }
+    }
+  },
+  "routes": {
+    "basePath": "/v1",
+    "entryFile": "src/server.ts",
+    "routesDir": "src/routes"
+  },
+  "controllerPathGlobs": [
+    "src/controllers/*Controller.ts"
+  ]
+}

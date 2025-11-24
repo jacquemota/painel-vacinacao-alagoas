@@ -1,0 +1,232 @@
+{
+	"openapi": "3.0.0",
+	"components": {
+		"examples": {},
+		"headers": {},
+		"parameters": {},
+		"requestBodies": {},
+		"responses": {},
+		"schemas": {
+			"VaccinationPointDto": {
+				"description": "DTO (Data Transfer Object) para representar um Ponto de Vacinação na resposta da API.\nUsado para tipagem e documentação Swagger.",
+				"properties": {
+					"id": {
+						"type": "number",
+						"format": "double",
+						"description": "Identificador único do ponto de vacinação.",
+						"example": 5
+					},
+					"cityId": {
+						"type": "number",
+						"format": "double",
+						"description": "ID da cidade à qual o ponto de vacinação pertence.",
+						"example": 1
+					},
+					"name": {
+						"type": "string",
+						"description": "Nome do ponto de vacinação.",
+						"example": "Posto de Saúde Central"
+					},
+					"address": {
+						"type": "string",
+						"description": "Endereço completo do ponto de vacinação.",
+						"example": "Rua das Flores, 123, Centro"
+					},
+					"latitude": {
+						"type": "number",
+						"format": "double",
+						"nullable": true,
+						"description": "Latitude do ponto de vacinação.",
+						"example": -9.6659
+					},
+					"longitude": {
+						"type": "number",
+						"format": "double",
+						"nullable": true,
+						"description": "Longitude do ponto de vacinação.",
+						"example": -35.7351
+					},
+					"phone": {
+						"type": "string",
+						"nullable": true,
+						"description": "Telefone de contato.",
+						"example": "(82) 3333-4444"
+					},
+					"openingHours": {
+						"type": "string",
+						"nullable": true,
+						"description": "Horário de funcionamento.",
+						"example": "Segunda a Sexta, 8h às 17h"
+					},
+					"vaccinesAvailable": {
+						"type": "string",
+						"nullable": true,
+						"description": "Vacinas disponíveis.",
+						"example": "COVID-19 (Pfizer, Coronavac), Influenza"
+					}
+				},
+				"required": [
+					"id",
+					"cityId",
+					"name",
+					"address",
+					"latitude",
+					"longitude",
+					"phone",
+					"openingHours",
+					"vaccinesAvailable"
+				],
+				"type": "object",
+				"additionalProperties": true
+			},
+			"CityDto": {
+				"description": "DTO (Data Transfer Object) para representar uma Cidade na resposta da API.\nUsado para tipagem e documentação Swagger.",
+				"properties": {
+					"id": {
+						"type": "number",
+						"format": "double",
+						"description": "Identificador único da cidade.",
+						"example": 1
+					},
+					"name": {
+						"type": "string",
+						"description": "Nome da cidade.",
+						"example": "Maceió"
+					},
+					"state": {
+						"type": "string",
+						"description": "Estado da federação. Fixo como 'AL'.",
+						"example": "AL"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"state"
+				],
+				"type": "object",
+				"additionalProperties": true
+			}
+		},
+		"securitySchemes": {
+			"api_key": {
+				"type": "apiKey",
+				"name": "Authorization",
+				"in": "header"
+			}
+		}
+	},
+	"info": {
+		"title": "api-pontos-vacinacao",
+		"version": "1.0.0",
+		"description": "API de Pontos de Vacinação do Estado de Alagoas",
+		"license": {
+			"name": "ISC"
+		},
+		"contact": {}
+	},
+	"paths": {
+		"/v1/vaccination-points/{cityId}": {
+			"get": {
+				"operationId": "GetPointsByCityId",
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/VaccinationPointDto"
+									},
+									"type": "array"
+								}
+							}
+						}
+					}
+				},
+				"description": "Retorna todos os pontos de vacinação de uma cidade específica.",
+				"tags": [
+					"Pontos de Vacinação"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"description": "- O ID da cidade.",
+						"in": "path",
+						"name": "cityId",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
+			}
+		},
+		"/v1/cities": {
+			"get": {
+				"operationId": "GetAllCities",
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/CityDto"
+									},
+									"type": "array"
+								}
+							}
+						}
+					}
+				},
+				"description": "Retorna a lista de todas as cidades do estado de Alagoas.",
+				"tags": [
+					"Cidades"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/v1/cities/{id}": {
+			"get": {
+				"operationId": "GetCityById",
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CityDto"
+								}
+							}
+						}
+					}
+				},
+				"description": "Retorna os detalhes de uma cidade específica pelo seu ID.",
+				"tags": [
+					"Cidades"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"description": "- O ID da cidade.",
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
+			}
+		}
+	},
+	"servers": [
+		{
+			"url": "/"
+		}
+	]
+}
